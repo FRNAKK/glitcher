@@ -1,0 +1,174 @@
+name: macos
+
+# Builds one Glitcher.app for every Mac (Apple Silicon and Intel fused together)
+# and publishes Glitcher-Mac.dmg as a GitHub Release download.
+# - Actions tab > "macos" > "Run workflow": updates the "mac-test" pre-release
+#   (fixed download links, replaced at every run).
+# - Pushing a tag v*: attaches the Mac build to that version's release.
+# The app is not signed/notarized: see README.md for how to open it the first time.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    name: build (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pyinstaller
+
+      - name: Icon
+        run: |
+          python packaging/macos/make_iconset.py build/glitcher.iconset
+          iconutil -c icns build/glitcher.iconset -o build/glitcher.icns
+
+      - name: Build Glitcher.app
+        run: python -m PyInstaller --noconfirm --clean packaging/macos/Glitcher_mac.spec
+
+      - name: Smoke test (frozen app lists the effects)
+        run: dist/Glitcher.app/Contents/MacOS/Glitcher list-effects | head -3
+
+      - name: Zip the app
+        run: ditto -c -k --keepParent dist/Glitcher.app "Glitcher-${{ matrix.arch }}.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.arch }}
+          path: Glitcher-${{ matrix.arch }}.zip
+
+  fuse:
+    name: fuse + dmg
+    needs: build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+
+      - name: Fuse Apple Silicon + Intel into one app
+        run: |
+          mkdir -p arm intel
+          ditto -x -k parts/Glitcher-arm64.zip arm
+          ditto -x -k parts/Glitcher-x86_64.zip intel
+          python packaging/macos/fuse_apps.py arm/Glitcher.app intel/Glitcher.app Glitcher.app
+          echo "broken links:"; find Glitcher.app -type l ! -exec test -e {} \; -print
+          codesign --force --deep --sign - Glitcher.app
+          codesign --verify --deep --strict --verbose=2 Glitcher.app
+          du -sh arm/Glitcher.app intel/Glitcher.app Glitcher.app
+
+      - name: Smoke test (both architectures, command line and window)
+        run: |
+          Glitcher.app/Contents/MacOS/Glitcher list-effects | head -3
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            arch -x86_64 Glitcher.app/Contents/MacOS/Glitcher-x86_64 list-effects | head -3
+          else
+            echo "Rosetta not available here: Intel half tested in the next job"
+          fi
+          # The window: start it, it must still be alive after 25 s.
+          QT_QPA_PLATFORM=offscreen Glitcher.app/Contents/MacOS/Glitcher &
+          PID=$!
+          sleep 25
+          kill -0 $PID
+          kill $PID || true
+          LOG=~/.image_glitcher/logs/glitcher.log
+          if [ -f "$LOG" ]; then cat "$LOG"; ! grep -q Traceback "$LOG"; fi
+
+      - name: Make Glitcher-Mac.dmg
+        run: |
+          pip install PySide6
+          python packaging/macos/make_dmg_background.py build/dmg_background.png
+          mkdir -p dmg out
+          cp -R Glitcher.app dmg/
+          cp packaging/macos/dmg_README.txt "dmg/README - first launch.txt"
+          brew install create-dmg >/dev/null
+          ok=0
+          for i in 1 2 3; do
+            rm -f out/Glitcher-Mac.dmg
+            if create-dmg --volname "Glitcher" --background build/dmg_background.png \
+                --window-pos 200 120 --window-size 660 500 --icon-size 100 \
+                --icon "Glitcher.app" 165 150 --hide-extension "Glitcher.app" \
+                --app-drop-link 495 150 --icon "README - first launch.txt" 760 150 \
+                --format ULMO --no-internet-enable out/Glitcher-Mac.dmg dmg; then ok=1; break; fi
+            sleep 10
+          done
+          if [ $ok = 0 ]; then
+            echo "create-dmg failed: plain dmg without the background"
+            ln -s /Applications dmg/Applications
+            hdiutil create -volname Glitcher -srcfolder dmg -ov -format ULMO out/Glitcher-Mac.dmg
+          fi
+          ditto -c -k --keepParent Glitcher.app out/Glitcher-Mac.zip
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Glitcher-Mac
+          path: out/*
+
+  test-intel:
+    name: test on Intel
+    needs: fuse
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Glitcher-Mac
+      - name: Run the universal app on an Intel Mac
+        run: |
+          ditto -x -k Glitcher-Mac.zip .
+          Glitcher.app/Contents/MacOS/Glitcher list-effects | head -3
+
+  release:
+    name: release
+    needs: [fuse, test-intel]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Glitcher-Mac
+          path: out
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ls -lh out
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            gh release create "$GITHUB_REF_NAME" --repo "$REPO" \
+              --title "Glitcher $GITHUB_REF_NAME" --generate-notes 2>/dev/null || true
+            gh release upload "$GITHUB_REF_NAME" out/* --repo "$REPO" --clobber
+          else
+            gh release delete mac-test --repo "$REPO" --cleanup-tag --yes 2>/dev/null || true
+            gh release create mac-test out/* --repo "$REPO" --target "$GITHUB_SHA" \
+              --prerelease --title "Glitcher for Mac (test)" \
+              --notes "Test build from ${GITHUB_SHA::7}: one app for Apple Silicon and Intel Macs. Not signed: see the README for how to open it the first time."
+          fi
