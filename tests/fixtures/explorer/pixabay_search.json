@@ -1,0 +1,13 @@
+{
+ "_note": "Built from the documented schema (no key available to record a real response).",
+ "total": 2, "totalHits": 2,
+ "hits": [
+  {
+   "id": 195893, "pageURL": "https://pixabay.com/photos/blossom-bloom-flower-195893/",
+   "tags": "blossom, bloom, flower", "webformatURL": "https://pixabay.com/get/g1_640.jpg",
+   "largeImageURL": "https://pixabay.com/get/g1_1280.jpg", "imageWidth": 4000, "imageHeight": 2000,
+   "user_id": 48777, "user": "Josch13"
+  },
+  {"id": 2, "pageURL": "https://pixabay.com/photos/x-2/", "imageWidth": 0, "imageHeight": 0}
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "query": {
+  "pages": {
+   "34259360": {
+    "pageid": 34259360,
+    "ns": 6,
+    "title": "File:Icelandic Landscape near Neskaupstaður July 2014.JPG",
+    "index": 3,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 19583454,
+      "width": 5898,
+      "height": 3443,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Icelandic_Landscape_near_Neskaupsta%C3%B0ur_July_2014.JPG/500px-Icelandic_Landscape_near_Neskaupsta%C3%B0ur_July_2014.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 400,
+      "thumbheight": 234,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Icelandic_Landscape_near_Neskaupsta%C3%B0ur_July_2014.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Icelandic_Landscape_near_Neskaupsta%C3%B0ur_July_2014.JPG",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Icelandic Landscape near Neskaupstaður July 2014"
+       },
+       "Artist": {
+        "value": "<bdi>Martin Falbisoner</bdi>"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0"
+       },
+       "AttributionRequired": {
+        "value": "true"
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0"
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   "1226206": {
+    "pageid": 1226206,
+    "ns": 6,
+    "title": "File:Landscape Arnisee-region.JPG",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 4666555,
+      "width": 3008,
+      "height": 2000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Landscape_Arnisee-region.JPG/500px-Landscape_Arnisee-region.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 400,
+      "thumbheight": 266,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Landscape_Arnisee-region.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Landscape_Arnisee-region.JPG",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Landscape Arnisee-region"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Simonizer\" title=\"User:Simonizer\">Simon Koopmann</a>"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 2.5"
+       },
+       "AttributionRequired": {
+        "value": "true"
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/2.5"
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   "11393212": {
+    "pageid": 11393212,
+    "ns": 6,
+    "title": "File:Landscape during Laugavegur hiking trail 2-CA reduced.jpg",
+    "index": 2,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 4335061,
+      "width": 3872,
+      "height": 2592,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Landscape_during_Laugavegur_hiking_trail_2-CA_reduced.jpg/500px-Landscape_during_Laugavegur_hiking_trail_2-CA_reduced.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 400,
+      "thumbheight": 268,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Landscape_during_Laugavegur_hiking_trail_2-CA_reduced.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Landscape_during_Laugavegur_hiking_trail_2-CA_reduced.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Landscape during Laugavegur hiking trail 2-CA reduced"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Chmee2\" title=\"User:Chmee2\">Chmee2</a>/<a href=\"//commons.wikimedia.org/w/index.php?title=User:Valtameri&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Valtameri (page does not exist)\">Valtameri</a>"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 3.0"
+       },
+       "AttributionRequired": {
+        "value": "true"
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/3.0"
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   }
+  }
+ }
+}

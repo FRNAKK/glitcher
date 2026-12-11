@@ -1,0 +1,127 @@
+{
+ "collection": {
+  "items": [
+   {
+    "href": "https://images-assets.nasa.gov/image/PIA14417/collection.json",
+    "data": [
+     {
+      "center": "JPL",
+      "date_created": "2011-08-10T21:00:09Z",
+      "media_type": "image",
+      "nasa_id": "PIA14417",
+      "secondary_creator": "NASA/JPL-Caltech/Harvard-Smithsonian CfA",
+      "title": "Weighing in on the Dumbbell Nebula"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/PIA14417/PIA14417~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 1280,
+      "size": 161000,
+      "height": 640
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/PIA14417/PIA14417~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 640,
+      "size": 54000,
+      "height": 320
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/PIA14417/PIA14417~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 640,
+      "size": 54000,
+      "height": 320
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/PIA14417/PIA14417~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "height": 1400,
+      "width": 2800,
+      "size": 490000
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/image/PIA04216/collection.json",
+    "data": [
+     {
+      "center": "JPL",
+      "date_created": "1999-12-10T00:00:01Z",
+      "media_type": "image",
+      "nasa_id": "PIA04216",
+      "secondary_creator": "NASA/Space Telescope Science Institute",
+      "title": "Ant Nebula"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/PIA04216/PIA04216~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 640,
+      "size": 53000,
+      "height": 422
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/PIA04216/PIA04216~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 640,
+      "size": 53000,
+      "height": 422
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/PIA04216/PIA04216~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "height": 708,
+      "width": 1072,
+      "size": 145000
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/collection.json",
+    "data": [
+     {
+      "center": "GSFC",
+      "date_created": "2017-12-08T00:00:00Z",
+      "media_type": "image",
+      "nasa_id": "GSFC_20171208_Archive_e001465",
+      "title": "Planetary Nebula"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 626,
+      "size": 20000,
+      "height": 639
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 626,
+      "size": 20000,
+      "height": 639
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~orig.jpg",
+      "rel": "canonical",
+      "render": "image"
+     }
+    ]
+   }
+  ]
+ }
+}

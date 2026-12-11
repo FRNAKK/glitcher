@@ -1,0 +1,28 @@
+{
+ "_note": "Built from the documented schema (no key available to record a real response).",
+ "total": 2, "total_pages": 1,
+ "results": [
+  {
+   "id": "abc123XYZ", "width": 5000, "height": 3333,
+   "description": "A misty mountain", "alt_description": "mountain in fog",
+   "urls": {
+    "raw": "https://images.unsplash.com/photo-1?ixid=FAKE&ixlib=rb-4.0.3",
+    "full": "https://images.unsplash.com/photo-1?ixid=FAKE&q=85&fm=jpg",
+    "regular": "https://images.unsplash.com/photo-1?ixid=FAKE&w=1080",
+    "small": "https://images.unsplash.com/photo-1?ixid=FAKE&w=400",
+    "thumb": "https://images.unsplash.com/photo-1?ixid=FAKE&w=200"
+   },
+   "links": {
+    "html": "https://unsplash.com/photos/abc123XYZ",
+    "download_location": "https://api.unsplash.com/photos/abc123XYZ/download?ixid=FAKE"
+   },
+   "user": {"name": "Jane Doe", "links": {"html": "https://unsplash.com/@janedoe"}}
+  },
+  {
+   "id": "bad one", "width": 100, "height": 100,
+   "urls": {"raw": "http://insecure.example/x"},
+   "links": {"html": "https://unsplash.com/photos/x"},
+   "user": {"name": "No Https"}
+  }
+ ]
+}

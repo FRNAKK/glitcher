@@ -1,0 +1,45 @@
+{
+ "pagination": {
+  "total": 62072,
+  "limit": 3,
+  "offset": 0,
+  "total_pages": 20691,
+  "current_page": 1
+ },
+ "data": [
+  {
+   "id": 23119,
+   "title": "Village Among the Trees",
+   "artist_display": "Unknown artist\nFlemish, active in Antwerp, mid-16th century",
+   "image_id": "1e452e34-3a2b-0dca-35c3-c7236c612985",
+   "thumbnail": {
+    "width": 5898,
+    "height": 4176
+   }
+  },
+  {
+   "id": 874,
+   "title": "Landscape",
+   "artist_display": "Jean Charles Cazin (French, 1841–1901)",
+   "image_id": "3a34f988-f779-2e96-1786-8945b6b9c87d",
+   "thumbnail": {
+    "width": 2829,
+    "height": 2250
+   }
+  },
+  {
+   "id": 90048,
+   "title": "Distant View of Niagara Falls",
+   "artist_display": "Thomas Cole (American, born England, 1801–1848)",
+   "image_id": "18092196-50ae-3ff1-9205-1b3110e966c3",
+   "thumbnail": {
+    "width": 10490,
+    "height": 8127
+   }
+  }
+ ],
+ "config": {
+  "iiif_url": "https://www.artic.edu/iiif/2",
+  "website_url": "http://www.artic.edu"
+ }
+}
