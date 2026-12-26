@@ -15,9 +15,10 @@ Nothing to install, no account needed: download one file and open it.
 | Computer | Download |
 |---|---|
 | **Windows** | [Glitcher.exe](https://github.com/FRNAKK/glitcher/raw/main/Glitcher.exe) — a single file, double-click to open |
-| **Mac** (all models: Apple silicon and Intel) | [Glitcher-Mac.dmg](https://github.com/FRNAKK/glitcher/raw/main/Glitcher-Mac.dmg) — one universal `.dmg` |
+| **Mac** (all models: Apple silicon and Intel) | [Glitcher-Mac.zip](https://github.com/FRNAKK/glitcher/raw/main/Glitcher-Mac.zip) — the app itself, double-click to open |
 
-On launch a short animation plays (the screen "breaks"), and the first time a **guided
+On launch a short animation plays (on Windows the screen "breaks"; on Mac it plays in its
+own window), and the first time a **guided
 tutorial** walks you through the panels and tools. You can replay it any time from
 **Help ▸ Show Tutorial**.
 
@@ -30,20 +31,14 @@ tutorial** walks you through the panels and tools. You can replay it any time fr
 
 ### Mac
 
-The app is not signed by Apple, so the first time it has to be unblocked by hand (this is
-expected):
+1. Download `Glitcher-Mac.zip`. Safari unpacks it by itself and leaves **Glitcher** in
+   Downloads (with other browsers, double-click the zip once). Double-click Glitcher: nothing
+   to install or drag anywhere, it runs from where it is.
+2. First launch only: the app is not notarized by Apple yet, so macOS blocks it once. Close the
+   warning (*Done*), then System Settings ▸ **Privacy & Security** ▸ at the bottom, click
+   **Open Anyway** and confirm. After that it opens with a double-click like any app.
 
-1. Open `Glitcher-Mac.dmg` and drag Glitcher onto the **Applications** folder (follow the arrow).
-2. Double-click Glitcher; when the warning appears, click *Done*.
-3. System Settings ▸ **Privacy & Security** ▸ at the bottom, click **Open Anyway**.
-4. If it says the app "is damaged" instead: open Terminal, paste
-   `xattr -cr /Applications/Glitcher.app`, then open it again.
-5. Glitcher asks for **Screen Recording** permission: it is only used for the startup
-   animation, nothing is saved or sent. Click *Open System Settings*, enable Glitcher, then
-   *Quit & Reopen*: the app **restarts by itself** with the full animation. If you decline it
-   still works, and the animation starts from a dark screen.
-
-The same steps are drawn inside the `.dmg` window. The links above work for anyone, no
+That is the only step: no permissions or other prompts. The links above work for anyone, no
 GitHub account required: just send them to whoever wants to try it.
 
 ## For developers: run from source

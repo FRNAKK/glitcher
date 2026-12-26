@@ -1,6 +1,6 @@
 """Startup glitch: the screen "breaks", Glitcher takes it over, then tears away.
 
-No splash window: ``GlitchSplash`` covers the primary screen with a still
+No splash window (on macOS a compact one, see ``_COMPACT``): ``GlitchSplash`` covers the primary screen with a still
 screenshot of it, glitches the desktop as if the PC were failing, blacks it out
 like a lost signal and, out of the noise, assembles the app icon, the GLITCHER
 wordmark (decoded from corrupted characters) and the credits typed like a
@@ -140,29 +140,12 @@ class _Layer:
                 painter.fillRect(QRectF(target.left() + x, target.top() + y, w, h), c)
 
 
-def _may_capture_screen() -> bool:
-    """True when the desktop can be grabbed: always off macOS. On macOS only once
-    Screen Recording is granted; when it is not, ask for it. macOS shows its own
-    dialog the first time only; a grant takes effect at the next launch, and
-    macOS itself offers "Quit & Reopen", which restarts Glitcher with the full
-    splash. This launch starts from a dark screen."""
-    if sys.platform != "darwin":
-        return True
-    try:
-        import ctypes
-        import ctypes.util
-
-        path = ctypes.util.find_library("CoreGraphics") or (
-            "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
-        )
-        cg = ctypes.cdll.LoadLibrary(path)
-        cg.CGPreflightScreenCaptureAccess.restype = ctypes.c_bool
-        if cg.CGPreflightScreenCaptureAccess():
-            return True
-        cg.CGRequestScreenCaptureAccess.restype = ctypes.c_bool
-        return bool(cg.CGRequestScreenCaptureAccess())
-    except (OSError, AttributeError):
-        return False
+# macOS: grabbing the screen needs the Screen Recording permission (a system
+# dialog and a relaunch). There the splash is a compact window in the middle of
+# the screen that never touches the desktop: same icon, wordmark, credits and
+# tear-away, drawn on its own dark background.
+_COMPACT = sys.platform == "darwin"
+_COMPACT_SIZE = (760, 470)
 
 
 class GlitchSplash(QWidget):
@@ -182,14 +165,19 @@ class GlitchSplash(QWidget):
         screen = app.primaryScreen()
         ratio = screen.devicePixelRatio() if screen else 1.0
         self._desktop: _Layer | None = None
-        if screen is not None:
-            # macOS: a screenshot needs the Screen Recording permission, asked for
-            # by _may_capture_screen; without it the splash starts from a dark
-            # screen instead of the broken desktop.
-            if _may_capture_screen():
-                shot = screen.grabWindow(0)
-                if not shot.isNull():
-                    self._desktop = _Layer(shot.toImage())
+        if _COMPACT:
+            # See _COMPACT: no screenshot; the strips of the outro slide over
+            # whatever is behind, so the window is see-through outside them.
+            self.setAttribute(Qt.WA_TranslucentBackground)
+            self.resize(*_COMPACT_SIZE)
+            if screen is not None:
+                frame = self.frameGeometry()
+                frame.moveCenter(screen.availableGeometry().center())
+                self.move(frame.topLeft())
+        elif screen is not None:
+            shot = screen.grabWindow(0)
+            if not shot.isNull():
+                self._desktop = _Layer(shot.toImage())
             self.setGeometry(screen.geometry())
         else:
             self.resize(1280, 720)
