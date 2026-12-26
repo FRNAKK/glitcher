@@ -1,7 +1,7 @@
 name: macos
 
 # Builds one Glitcher.app for every Mac (Apple Silicon and Intel fused together)
-# and publishes Glitcher-Mac.zip (only Glitcher.app inside) as a GitHub Release download.
+# and publishes Glitcher-Mac.dmg (only Glitcher.app inside, runs from there) as a GitHub Release download.
 # - Actions tab > "macos" > "Run workflow": updates the "mac-test" pre-release
 #   (fixed download links, replaced at every run).
 # - Pushing a tag v*: attaches the Mac build to that version's release.
@@ -57,7 +57,7 @@ jobs:
           path: Glitcher-${{ matrix.arch }}.zip
 
   fuse:
-    name: fuse + zip
+    name: fuse + dmg
     needs: build
     runs-on: macos-15
     steps:
@@ -114,13 +114,29 @@ jobs:
           fi
           bash packaging/macos/sign_and_notarize.sh Glitcher.app
 
-      - name: Make Glitcher-Mac.zip
+      - name: Make Glitcher-Mac.dmg
         run: |
-          # Only Glitcher.app inside: Safari unzips it by itself, leaving the app
-          # in Downloads, ready for a double-click.
-          mkdir -p out
-          ditto -c -k --sequesterRsrc --keepParent Glitcher.app out/Glitcher-Mac.zip
+          # Only Glitcher.app inside, nothing to drag: double-click the .dmg,
+          # then double-click Glitcher in the window that opens.
+          mkdir -p dmg out
+          cp -R Glitcher.app dmg/
+          brew install create-dmg >/dev/null
+          ok=0
+          for i in 1 2 3; do
+            rm -f out/Glitcher-Mac.dmg
+            if create-dmg --volname "Glitcher" --window-pos 300 200 --window-size 420 300 \
+                --icon-size 128 --icon "Glitcher.app" 210 120 --hide-extension "Glitcher.app" \
+                --format ULMO --no-internet-enable out/Glitcher-Mac.dmg dmg; then ok=1; break; fi
+            sleep 10
+          done
+          if [ $ok = 0 ]; then
+            echo "create-dmg failed: plain dmg"
+            hdiutil create -volname Glitcher -srcfolder dmg -ov -format ULMO out/Glitcher-Mac.dmg
+          fi
           ls -l out
+
+      - name: Run the app straight from the mounted .dmg (read-only)
+        run: bash packaging/macos/test_from_dmg.sh out/Glitcher-Mac.dmg
 
       - uses: actions/upload-artifact@v4
         with:
@@ -132,13 +148,12 @@ jobs:
     needs: fuse
     runs-on: macos-15-intel
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: Glitcher-Mac
-      - name: Run the universal app on an Intel Mac
-        run: |
-          ditto -x -k Glitcher-Mac.zip .
-          Glitcher.app/Contents/MacOS/Glitcher list-effects | head -3
+      - name: Run the universal app on an Intel Mac, from the mounted .dmg
+        run: bash packaging/macos/test_from_dmg.sh Glitcher-Mac.dmg
 
   release:
     name: release

@@ -6,8 +6,9 @@ La build per Mac la fa GitHub (non serve un Mac): workflow `.github/workflows/ma
 1. Su GitHub: scheda **Actions** > **macos** > **Run workflow** (ramo `main`).
 2. Il workflow costruisce l'app per Apple Silicon e per Intel, le fonde in un solo Glitcher.app
    (`fuse_apps.py` + il lanciatore `launcher.c`), la prova su entrambi e pubblica
-   `Glitcher-Mac.zip` (dentro c'è solo Glitcher.app) nella release **mac-test**.
-3. Per aggiornare il file nella cartella principale: scaricare `Glitcher-Mac.zip` dalla release
+   `Glitcher-Mac.dmg` (dentro c'è solo Glitcher.app, che parte da lì con doppio clic; il
+   workflow lo prova montando il .dmg in sola lettura) nella release **mac-test**.
+3. Per aggiornare il file nella cartella principale: scaricare `Glitcher-Mac.dmg` dalla release
    mac-test e committarlo al posto del vecchio (resta sotto i 100 MB di GitHub).
 4. Con un tag `v...` la build Mac si aggiunge alla release di quella versione.
 

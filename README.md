@@ -15,7 +15,7 @@ Nothing to install, no account needed: download one file and open it.
 | Computer | Download |
 |---|---|
 | **Windows** | [Glitcher.exe](https://github.com/FRNAKK/glitcher/raw/main/Glitcher.exe) — a single file, double-click to open |
-| **Mac** (all models: Apple silicon and Intel) | [Glitcher-Mac.zip](https://github.com/FRNAKK/glitcher/raw/main/Glitcher-Mac.zip) — the app itself, double-click to open |
+| **Mac** (all models: Apple silicon and Intel) | [Glitcher-Mac.dmg](https://github.com/FRNAKK/glitcher/raw/main/Glitcher-Mac.dmg) — double-click it, then double-click Glitcher |
 
 On launch a short animation plays (on Windows the screen "breaks"; on Mac it plays in its
 own window), and the first time a **guided
@@ -31,9 +31,9 @@ tutorial** walks you through the panels and tools. You can replay it any time fr
 
 ### Mac
 
-1. Download `Glitcher-Mac.zip`. Safari unpacks it by itself and leaves **Glitcher** in
-   Downloads (with other browsers, double-click the zip once). Double-click Glitcher: nothing
-   to install or drag anywhere, it runs from where it is.
+1. Download `Glitcher-Mac.dmg` and double-click it: a small window opens with **Glitcher** inside.
+   Double-click Glitcher and it runs from there, nothing to install or drag. (To keep it, you
+   can also copy it to Applications, but it is not needed.)
 2. First launch only: the app is not notarized by Apple yet, so macOS blocks it once. Close the
    warning (*Done*), then System Settings ▸ **Privacy & Security** ▸ at the bottom, click
    **Open Anyway** and confirm. After that it opens with a double-click like any app.
